@@ -1,0 +1,10 @@
+{% extends '_base.html' %}
+{% block body %}
+    <h3>Add new Post:</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">ایجاد کردن</button>
+    </form>
+
+{% endblock %}

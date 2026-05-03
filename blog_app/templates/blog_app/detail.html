@@ -1,0 +1,22 @@
+{% extends '_base.html' %}
+{% block body %}
+    <a href="{% url 'blog:post_show' %}">Back to Posts</a>
+
+    <h1>{{ post.title }}</h1>
+
+    <div>
+        <p><strong>Author:</strong> {{ post.author }}</p>
+        <p><strong>Created at:</strong> {{ post.create|date:"Y-m-d H:i" }}</p>
+        <p><strong>Updated at:</strong> {{ post.update|date:"Y-m-d H:i" }}</p>
+        <p><strong>Status:</strong> {{ post.status }}</p>
+    </div>
+
+    <hr>
+
+    <p style="white-space: pre-wrap;">
+        {{ post.description }}
+    </p>
+
+    <a href="{% url 'blog:update' post.id %}">Update</a>
+    <a href="{% url 'blog:delete' post.id %}">Delete</a>
+{% endblock %}

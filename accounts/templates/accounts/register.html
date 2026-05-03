@@ -1,0 +1,8 @@
+{% extends '_base.html' %}
+{% block body %}
+    <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">ثبت نام</button>
+    </form>
+{% endblock %}

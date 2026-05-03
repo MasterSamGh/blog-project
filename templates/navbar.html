@@ -1,0 +1,48 @@
+<!-- استایل‌های شما همان‌طور که بود -->
+<style>
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center; /* اضافه شده برای تراز عمودی بهتر */
+        background: #222;
+        padding: 15px 40px;
+    }
+
+    .logo {
+        color: white;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .nav-links {
+        display: flex; /* این کلاس برای چیدن لینک‌ها کنار هم ضروری است */
+    }
+
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+    }
+
+    .nav-links a:hover {
+        color: #00bcd4;
+    }
+</style>
+
+<!-- بدنه Navbar -->
+<nav class="navbar">
+    <div class="logo">My Blog</div>
+
+    <div class="nav-links">
+        {% if user.is_authenticated %}
+            <!-- دقت کنید: در جنگو معمولا از user.first_name استفاده می‌شود -->
+            <a href="#">{{ user.first_name }}</a>
+            <a href="{% url 'blog:post_show' %}">صفحه اصلی</a>
+            <a href="{% url 'accounts:logout' %}">خروج</a>
+        {% else %}
+            <a href="{% url 'blog:post_show' %}">صفحه اصلی</a>
+            <a href="{% url 'accounts:register' %}">ثبت نام</a>
+            <a href="{% url 'accounts:login' %}">ورود</a>
+        {% endif %}
+    </div>
+</nav>
